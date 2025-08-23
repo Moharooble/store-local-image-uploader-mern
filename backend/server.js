@@ -4,6 +4,7 @@ import registerRouter from './routes/registerRoute.js';
 import path from "path";
 import mongoose from "mongoose";
 import dotenv  from "dotenv";
+import { readLocationImage } from "./middleware/read.js";
 
 dotenv.config()
 
@@ -11,9 +12,24 @@ const app = express();
 app.use(cors()); // allow requests from React frontend
 app.use(express.json()); // for JSON data
 
+// way one
+app.use("/uploads", readLocationImage);
+// app.use("/uploads", express.static(path.join(process.cwd(), "../images")));
+
+// // way two
+// const IMAGE_PATH = "C:/Users/hp/Desktop/full-Stack/practice/practice/images";
+// app.use("/uploads", express.static(IMAGE_PATH));
+
+// way three
+// app.get("/uploads", (req, res) => {
+//   const filePath = path.join(
+//     "C:/Users/hp/Desktop/full-Stack/practice/practice/images",
+//     req.params.name
+//   );
+//   res.sendFile(filePath);
+// });
 
 
-app.use("/uploads", express.static(path.join(process.cwd(), "../images")));
 
 app.use("/api", registerRouter);
 

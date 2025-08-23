@@ -1,5 +1,6 @@
 import express from 'express'
-import { getAll, register, upload } from '../controller/registerController.js'
+import { getAll, register} from '../controller/registerController.js'
+import { upload } from '../middleware/upload.js'
 
 const router = express.Router()
 
