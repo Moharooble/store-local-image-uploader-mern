@@ -5,6 +5,7 @@ import express from "express";
 
 // // way two
 const IMAGE_PATH = "C:/Users/hp/Desktop/full-Stack/practice/practice/images";
+// const IMAGE_PATH = "../../images";
 export const readLocationImage = express.static(IMAGE_PATH);
 
 // // way three

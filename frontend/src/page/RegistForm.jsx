@@ -16,7 +16,7 @@ const handleSubmit = async (e) => {
   formData.append("photo", imgUrl); // <- must match Multer field
 
   try {
-    const res = await fetch("http://localhost:4000/api/upload", {
+    const res = await fetch("/api/upload", {
       method: "POST",
       body: formData,
     });
